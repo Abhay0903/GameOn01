@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GameOn - Slot</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <h1>GameOn</h1>
+  </header>
+
+  <main class="main small">
+    <h2 id="slotTitle">Select Slot</h2>
+
+    <label for="dateInput">Date</label>
+    <input type="date" id="dateInput">
+
+    <label for="slotSelect">Time slot</label>
+    <select id="slotSelect">
+      <option value="">-- Select --</option>
+      <option>6:00 AM - 7:00 AM</option>
+      <option>7:00 AM - 8:00 AM</option>
+      <option>5:00 PM - 6:00 PM</option>
+      <option>6:00 PM - 7:00 PM</option>
+      <option>7:00 PM - 8:00 PM</option>
+    </select>
+
+    <button class="btn full" onclick="confirmSlotPage()">Confirm</button>
+    <p id="bookingMessage"></p>
+
+    <p><a href="index.html">Back to home</a></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

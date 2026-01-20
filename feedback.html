@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GameOn - Feedback</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <script>
+function handleFeedback(event) {
+  event.preventDefault();
+
+  const feedback = {
+    name: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    mobile: document.getElementById("mobile").value,
+    comment: document.getElementById("comment").value,
+    time: new Date().toLocaleString()
+  };
+
+  let feedbacks = JSON.parse(localStorage.getItem("feedbacks")) || [];
+  feedbacks.push(feedback);
+
+  localStorage.setItem("feedbacks", JSON.stringify(feedbacks));
+
+  document.getElementById("feedbackMsg").style.color = "green";
+  document.getElementById("feedbackMsg").innerText = "Feedback saved successfully";
+
+  document.querySelector("form").reset();
+  return false;
+}
+
+function clearFeedbackForm() {
+  document.querySelector("form").reset();
+}
+</script>
+
+  <header class="header">
+    <h1>GameOn</h1>
+  </header>
+
+  <main class="main small">
+    <h2>Feedback</h2>
+
+    <form onsubmit="return handleFeedback(event)">
+      <label for="name">Name (optional)</label>
+      <input id="name" type="text">
+
+      <label for="email">Email (optional)</label>
+      <input id="email" type="email" placeholder="example@email.com">
+
+      <label for="mobile">Mobile Number (optional)</label>
+      <input id="mobile" type="tel" placeholder="10-digit mobile number" maxlength="10">
+
+      <label for="comment">Comment</label>
+      <textarea id="comment" rows="4" required></textarea>
+
+      <button class="btn full" type="submit">Submit</button>
+      <button class="btn full" type="button" onclick="clearFeedbackForm()" style="margin-top: 10px; background: #dc2626;">Clear Form</button>
+      <p id="feedbackMsg"></p>
+    </form>
+
+    <p><a href="index.html">Back to home</a></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

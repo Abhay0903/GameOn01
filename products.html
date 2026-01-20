@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GameOn - Products</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <script>
+    function addToCart(name, price) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    
+      cart.push({ name, price });
+      localStorage.setItem("cart", JSON.stringify(cart));
+    
+      alert(name + " added to cart");
+    }
+    
+    function goToCart() {
+      window.location.href = "cart.html";
+    }
+    </script>
+    
+  <header class="header">
+    <h1>GameOn</h1>
+    <div>
+      <button class="btn" onclick="goToCart()" style="margin-right: 10px;">Cart</button>
+      <button class="btn" onclick="goToLogin()">Login</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <h2>Products & Services</h2>
+
+    <div class="card">
+      <div>
+        <h4>Racket Rental</h4>
+        <p>Premium badminton racket rental per hour.</p>
+        <p><strong>Price: ₹50/hour</strong></p>
+        <button class="btn" onclick="addToCart('Racket Rental', 50)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <h4>Shuttlecock Pack</h4>
+        <p>Premium feather shuttlecock pack (12 pieces).</p>
+        <p><strong>Price: ₹300</strong></p>
+        <button class="btn" onclick="addToCart('Shuttlecock Pack', 300)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <h4>Court Booking</h4>
+        <p>Standard court booking per hour.</p>
+        <p><strong>Price: ₹200/hour</strong></p>
+        <button class="btn" onclick="addToCart('Court Booking', 200)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <h4>Coaching Session</h4>
+        <p>Professional badminton coaching session (1 hour).</p>
+        <p><strong>Price: ₹500</strong></p>
+        <button class="btn" onclick="addToCart('Coaching Session', 500)">Add to Cart</button>
+      </div>
+    </div>
+
+
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>Contact us</strong><br>
+      LinkedIn:
+      <a href="https://www.linkedin.com/in/your-linkedin-id" target="_blank">
+        your-linkedin-id
+      </a><br>
+      Instagram:
+      <a href="https://www.instagram.com/your-instagram-id" target="_blank">
+        @your-instagram-id
+      </a>
+    </div>
+    <div>
+      <button class="btn" onclick="goToCart()" style="margin-right: 10px;">Cart</button>
+      <button class="btn" onclick="goToFeedback()">Feedback</button>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

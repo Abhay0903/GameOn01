@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GameOn - Login</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <h1>GameOn</h1>
+  </header>
+  <script>
+    function handleLogin(event) {
+      event.preventDefault();
+    
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+    
+      // Demo credentials
+      if (username === "admin" && password === "1234") {
+        localStorage.setItem("isLoggedIn", "true");
+        localStorage.setItem("username", username);
+    
+        document.getElementById("loginMsg").style.color = "green";
+        document.getElementById("loginMsg").innerText = "Login successful";
+    
+        setTimeout(() => {
+          window.location.href = "index.html";
+        }, 1000);
+      } else {
+        document.getElementById("loginMsg").style.color = "red";
+        document.getElementById("loginMsg").innerText = "Invalid username or password";
+      }
+      return false;
+    }
+    </script>
+    
+
+  <main class="main small">
+    <h2>Login</h2>
+
+    <form onsubmit="return handleLogin(event)">
+      <label for="username">Username</label>
+      <input id="username" type="text" required>
+
+      <label for="password">Password</label>
+      <input id="password" type="password" required>
+
+      <button class="btn full" type="submit">Login</button>
+      <p id="loginMsg"></p>
+    </form>
+
+    <p><a href="index.html">Back to home</a></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

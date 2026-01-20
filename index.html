@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GameOn - Home</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <script>
+    window.onload = function () {
+      const user = localStorage.getItem("username");
+      if (localStorage.getItem("isLoggedIn") === "true") {
+        alert("Welcome " + user);
+      }
+    };
+    
+    function logout() {
+      localStorage.clear();
+      alert("Logged out");
+      window.location.href = "login.html";
+    }
+    </script>
+    
+  <header class="header">
+    <h1>GameOn</h1>
+    <div>
+      <button class="btn" onclick="goToCart()" style="margin-right: 10px;">Cart</button>
+      <button class="btn" onclick="goToLogin()">Login</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="hero">
+      <div>
+        <h2>Book Your Badminton Court</h2>
+        <p>Select a court and choose date and time easily.</p>
+      </div>
+     
+    </section>
+
+    <div class="two-column-layout">
+      <section class="courts-section">
+        <h3>Available Courts</h3>
+
+        <div class="card">
+          <img src="Court1.jpg" alt="Court 1" class="court-img">
+          <div>
+            <h4>Court 1</h4>
+            <p>Indoor synthetic court.</p>
+            <button class="btn" onclick="goToSlots('Court 1')">Book Slot</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="Court1.jpg" alt="Court 2" class="court-img">
+          <div>
+            <h4>Court 2</h4>
+            <p>Indoor wooden court.</p>
+            <button class="btn" onclick="goToSlots('Court 2')">Book Slot</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="Court1.jpg" alt="Court 3" class="court-img">
+          <div>
+            <h4>Court 3</h4>
+            <p>Outdoor court with lights.</p>
+            <button class="btn" onclick="goToSlots('Court 3')">Book Slot</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="products-section">
+        <h3>Products & Services</h3>
+
+        <div class="card">
+          <div>
+            <h4>Racket Rental</h4>
+            <p>Premium badminton racket rental per hour.</p>
+            <p><strong>Price: ₹50/hour</strong></p>
+            <button class="btn" onclick="addToCart('Racket Rental', 50)">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h4>Shuttlecock Pack</h4>
+            <p>Premium feather shuttlecock pack (12 pieces).</p>
+            <p><strong>Price: ₹300</strong></p>
+            <button class="btn" onclick="addToCart('Shuttlecock Pack', 300)">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h4>Court Booking</h4>
+            <p>Standard court booking per hour.</p>
+            <p><strong>Price: ₹200/hour</strong></p>
+            <button class="btn" onclick="addToCart('Court Booking', 200)">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h4>Coaching Session</h4>
+            <p>Professional badminton coaching session (1 hour).</p>
+            <p><strong>Price: ₹500</strong></p>
+            <button class="btn" onclick="addToCart('Coaching Session', 500)">Add to Cart</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>Contact us</strong><br>
+      LinkedIn:
+      <a href="https://www.linkedin.com/in/your-linkedin-id" target="_blank">
+        your-linkedin-id
+      </a><br>
+      Instagram:
+      <a href="https://www.instagram.com/your-instagram-id" target="_blank">
+        @your-instagram-id
+      </a>
+    </div>
+    <div>
+      <button class="btn" onclick="goToCart()" style="margin-right: 10px;">Cart</button>
+      <button class="btn" onclick="goToProducts()" style="margin-right: 10px;">View All Products</button>
+      <button class="btn" onclick="goToFeedback()">Feedback</button>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

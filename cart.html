@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GameOn - Cart</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <script>
+function loadCartFromStorage() {
+  return JSON.parse(localStorage.getItem("cart")) || [];
+}
+
+function displayCartItems() {
+  const cartItems = loadCartFromStorage();
+  const list = document.getElementById("cartItemsList");
+  const totalDiv = document.getElementById("cartTotal");
+  let total = 0;
+
+  list.innerHTML = "";
+
+  if (cartItems.length === 0) {
+    document.getElementById("emptyCart").style.display = "block";
+    document.getElementById("cartTotalSection").style.display = "none";
+    return;
+  }
+
+  document.getElementById("emptyCart").style.display = "none";
+  document.getElementById("cartTotalSection").style.display = "block";
+
+  cartItems.forEach(item => {
+    total += item.price;
+    list.innerHTML += `<p>${item.name} - ₹${item.price}</p>`;
+  });
+
+  totalDiv.innerHTML = `<strong>Total: ₹${total}</strong>`;
+}
+
+function checkout() {
+  alert("Order placed successfully!");
+  localStorage.removeItem("cart");
+  window.location.reload();
+}
+</script>
+
+  <header class="header">
+    <h1>GameOn</h1>
+    <button class="btn" onclick="goToLogin()">Login</button>
+  </header>
+
+  <main class="main">
+    <h2>Your Cart</h2>
+
+    <div id="cartItemsList"></div>
+
+    <div id="cartTotalSection" style="display: none;">
+      <div class="card">
+        <div style="width: 100%;">
+          <h3>Order Summary</h3>
+          <div id="cartTotal"></div>
+          <button class="btn full" onclick="checkout()" style="margin-top: 15px;">Checkout</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="emptyCart" class="card">
+      <p>Your cart is empty. <a href="index.html">Continue Shopping</a></p>
+    </div>
+
+    <p style="margin-top: 20px;"><a href="index.html">Back to home</a> | <a href="products.html">View Products</a></p>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>Contact us</strong><br>
+      LinkedIn:
+      <a href="https://www.linkedin.com/in/your-linkedin-id" target="_blank">
+        your-linkedin-id
+      </a><br>
+      Instagram:
+      <a href="https://www.instagram.com/your-instagram-id" target="_blank">
+        @your-instagram-id
+      </a>
+    </div>
+    <button class="btn" onclick="goToFeedback()">Feedback</button>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", function() {
+      loadCartFromStorage();
+      displayCartItems();
+    });
+  </script>
+</body>
+</html>
+
